@@ -1,0 +1,11 @@
+pg_dump \
+     -Fc \
+     -v \
+     -d __DATABASE_URL__ \
+     -n public \
+     -f db_dump.bak
+pg_restore \
+  -d 'postgres://0c8a8c8d5eb9105436159e72324866bfafc094d6410486e0b448054294a1ee5e:sk_44Q6slYPiPlR8DArCorea@db.prisma.io:5432/postgres?sslmode=require' \
+  -v \
+  ./db_dump.bak \
+  && echo "-complete-"
