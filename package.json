@@ -3,9 +3,17 @@
   "private": true,
   "version": "1.0.0",
   "packageManager": "npm@11.19.1",
+  "engines": {
+    "node": ">=22.9.0"
+  },
   "description": "SHADOW Training — aplicativo web estático de gestão de treinos e alunos",
   "scripts": {
-    "build": "rm -rf dist && mkdir -p dist && cp -r shadow_training_app/. dist/"
+    "build": "rm -rf dist && mkdir -p dist && cp -r shadow_training_app/. dist/",
+    "start": "node --env-file-if-exists=.env api/server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "pg": "^8.16.3"
   },
   "devDependencies": {
     "serve": "^14.2.8"
