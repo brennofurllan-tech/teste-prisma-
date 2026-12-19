@@ -1,11 +1,13 @@
-pg_dump \
-     -Fc \
-     -v \
-     -d __DATABASE_URL__ \
-     -n public \
-     -f db_dump.bak
-pg_restore \
-  -d 'postgres://0c8a8c8d5eb9105436159e72324866bfafc094d6410486e0b448054294a1ee5e:sk_44Q6slYPiPlR8DArCorea@db.prisma.io:5432/postgres?sslmode=require' \
-  -v \
-  ./db_dump.bak \
-  && echo "-complete-"
+#!/bin/sh
+set -eu
+
+: "${SOURCE_DATABASE_URL:?Configure SOURCE_DATABASE_URL in the environment}"
+: "${DATABASE_URL:?Configure DATABASE_URL in the environment}"
+
+pg_dump --format=custom --no-owner --no-acl \
+  --dbname="$SOURCE_DATABASE_URL" \
+  --file=db_dump.bak
+
+pg_restore --no-owner --no-acl \
+  --dbname="$DATABASE_URL" \
+  db_dump.bak
