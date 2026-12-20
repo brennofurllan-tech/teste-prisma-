@@ -1,0 +1,2 @@
+DATABASE_URL="postgres://0c8a8c8d5eb9105436159e72324866bfafc094d6410486e0b448054294a1ee5e:sk_hO7byXBdn8UfstBcQRmSp@db.prisma.io:5432/postgres?sslmode=require"
+npx prisma migrate deploy
